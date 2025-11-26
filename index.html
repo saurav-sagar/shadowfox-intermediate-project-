@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>ShiftStore • Smooth Shopping</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-left">
+      <h1>Shift<span>Store</span></h1>
+    </div>
+    <div class="nav-center">
+      <input type="text" id="searchInput" placeholder="Search for caps, chairs, shoes...">
+    </div>
+    <div class="nav-right">
+      <div class="cart-info">🛒 <span id="cartCount">0</span> items</div>
+      <div class="cart-amount">₹<span id="cartTotalHeader">0</span></div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <h2>Premium picks for everyday life</h2>
+      <p>Smart filters, smooth cart, and a modern checkout – all inside ShiftStore.</p>
+      <div class="hero-stats">
+        <div><span>7</span><p>Curated products</p></div>
+        <div><span>4.1★</span><p>Avg. rating</p></div>
+        <div><span>₹399</span><p>Starting price</p></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page">
+    <section class="filters-card">
+      <div class="filters-row">
+        <div class="filters-group">
+          <h3>Category</h3>
+          <div class="chip-group">
+            <label class="chip"><input type="checkbox" name="category" value="Clothing"><span>Clothing</span></label>
+            <label class="chip"><input type="checkbox" name="category" value="Furniture"><span>Furniture</span></label>
+            <label class="chip"><input type="checkbox" name="category" value="Electronics"><span>Electronics</span></label>
+            <label class="chip"><input type="checkbox" name="category" value="Accessories"><span>Accessories</span></label>
+            <label class="chip"><input type="checkbox" name="category" value="Home"><span>Home</span></label>
+          </div>
+        </div>
+
+        <div class="filters-group">
+          <h3>Price</h3>
+          <div class="price-row">
+            <input type="number" id="minPrice" value="0" placeholder="Min ₹">
+            <span>–</span>
+            <input type="number" id="maxPrice" value="5000" placeholder="Max ₹">
+          </div>
+        </div>
+
+        <div class="filters-group">
+          <h3>Rating</h3>
+          <div class="rating-row">
+            <label><input type="radio" name="rating" value="0" checked><span>Any</span></label>
+            <label><input type="radio" name="rating" value="4"><span>4+ ★</span></label>
+            <label><input type="radio" name="rating" value="3"><span>3+ ★</span></label>
+          </div>
+        </div>
+
+        <div class="filters-group small">
+          <h3>Stock</h3>
+          <label class="toggle"><input type="checkbox" id="inStockOnly"><span>Only in stock</span></label>
+        </div>
+
+        <div class="filters-actions"><button id="clearFilters" class="clear-btn">Reset</button></div>
+      </div>
+
+      <div class="filters-bottom-row">
+        <div class="filters-info"><p>Use filters, then sort products the way you like.</p></div>
+        <div class="sort-wrap">
+          <label for="sortSelect">Sort</label>
+          <select id="sortSelect">
+            <option value="default">Featured</option>
+            <option value="priceLowToHigh">Price: Low → High</option>
+            <option value="priceHighToLow">Price: High → Low</option>
+            <option value="ratingHighToLow">Rating: High → Low</option>
+            <option value="newest">Newest First</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <section class="layout-main">
+      <section class="products-panel">
+        <div class="products-header">
+          <div><h2>Product Gallery</h2><p>Explore curated items across clothing, home and more.</p></div>
+        </div>
+        <div id="productsGrid" class="products-grid"></div>
+      </section>
+
+      <aside class="cart-panel">
+        <div class="cart-header"><h3>Your Cart</h3><p>Review items before checkout.</p></div>
+        <div id="cartItems" class="cart-items"></div>
+        <div class="cart-summary">
+          <div class="summary-row"><span>Subtotal</span><span>₹<span id="cartSubtotal">0</span></span></div>
+          <div class="summary-row"><span>Shipping</span><span>₹<span id="shipping">99</span></span></div>
+          <hr>
+          <div class="summary-row total-row"><span>Total</span><span>₹<span id="cartTotal">0</span></span></div>
+          <button id="checkoutBtn" class="checkout-btn">Proceed to Checkout</button>
+        </div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <div id="paymentModal" class="modal">
+    <div class="modal-content">
+      <h3>Delivery & Payment</h3>
+      <p>Total payable: ₹<span id="paymentTotal">0</span></p>
+
+      <div class="modal-form">
+        <div class="modal-form-group"><label>Full Name</label><input type="text" id="fullName"></div>
+
+        <div class="modal-row">
+          <div class="modal-form-group"><label>Email</label><input type="email" id="email"></div>
+          <div class="modal-form-group"><label>Phone</label><input type="tel" id="phone"></div>
+        </div>
+
+        <div class="modal-form-group"><label>Address</label><textarea id="address" rows="2"></textarea></div>
+
+        <div class="modal-row">
+          <div class="modal-form-group"><label>Pincode</label><input type="text" id="pincode"></div>
+          <div class="modal-form-group"><label>City</label><input type="text" id="city"></div>
+        </div>
+
+        <div class="modal-form-group"><label>State</label><input type="text" id="state"></div>
+
+        <div class="payment-options">
+          <p>Payment Method</p>
+          <label><input type="radio" name="paymentMethod" value="UPI" checked> UPI</label>
+          <label><input type="radio" name="paymentMethod" value="Card"> Card</label>
+          <label><input type="radio" name="paymentMethod" value="COD"> Cash on Delivery</label>
+        </div>
+      </div>
+
+      <button id="payNowBtn" class="pay-btn">Place Order & Pay</button>
+      <button id="closePaymentBtn" class="close-btn">Cancel</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
